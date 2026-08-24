@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="12dp"
     android:background="#FAFAFA">
 
     <LinearLayout
@@ -12,21 +12,21 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="8dp">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Impostor Game"
-            android:textSize="28sp"
+            android:textSize="24sp"
             android:textStyle="bold"
             android:textColor="#1A237E" />
 
         <ImageButton
             android:id="@+id/rulesBtn"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_agenda"
             app:tint="#1A237E"
@@ -39,13 +39,13 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="8dp">
+        android:layout_marginBottom="6dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_badge"
-            android:paddingHorizontal="10dp"
+            android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
             android:orientation="horizontal"
             android:gravity="center_vertical">
@@ -60,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:text="Spieler: 0"
                 android:textColor="#5C6BC0"
-                android:textSize="12sp"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:layout_marginStart="4dp" />
         </LinearLayout>
@@ -73,9 +73,9 @@
         <Button
             android:id="@+id/manageWordsBtn"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="32dp"
             android:text="WORTLISTE"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:padding="0dp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#5C6BC0"
@@ -87,9 +87,9 @@
         <Button
             android:id="@+id/manageItemsBtn"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_height="32dp"
             android:text="DT-ITEMS"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:padding="0dp"
             android:backgroundTint="#FFFFFF"
             android:textColor="#5C6BC0"
@@ -103,7 +103,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="6dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
     <!-- Inputs -->
@@ -112,35 +112,35 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="bottom"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="8dp">
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginEnd="6dp">
+            android:layout_marginEnd="4dp">
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Name"
-                android:textSize="10sp"
-                android:layout_marginStart="20dp" />
+                android:textSize="9sp"
+                android:layout_marginStart="12dp" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
                 <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
                     android:src="@android:drawable/ic_menu_myplaces"
                     app:tint="#5C6BC0" />
                 <EditText
                     android:id="@+id/playerNameInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Name eingeben"
+                    android:hint="Name"
                     android:textSize="12sp"
                     android:background="@null"
                     android:paddingVertical="4dp"
@@ -154,299 +154,196 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginEnd="6dp">
+            android:layout_marginEnd="4dp">
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Telefon"
-                android:textSize="10sp"
-                android:layout_marginStart="20dp" />
+                android:textSize="9sp"
+                android:layout_marginStart="12dp" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
                 <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
                     android:src="@android:drawable/ic_menu_call"
                     app:tint="#5C6BC0" />
                 <EditText
                     android:id="@+id/phoneNumberInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Telefonnummer"
+                    android:hint="Nummer"
                     android:textSize="12sp"
                     android:inputType="phone"
                     android:background="@null"
                     android:paddingVertical="4dp"
                     android:paddingHorizontal="2dp" />
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#CCCCCC" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#5C6BC0" />
         </LinearLayout>
 
         <Button
             android:id="@+id/addPlayerBtn"
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:text="HINZUFÜGEN +"
+            android:layout_height="32dp"
+            android:text="ADD"
             android:backgroundTint="#6200EE"
-            android:textSize="10sp"
-            android:paddingHorizontal="8dp"
-            app:cornerRadius="6dp" />
+            android:textSize="9sp"
+            android:paddingHorizontal="4dp"
+            app:cornerRadius="4dp" />
     </LinearLayout>
 
-    <!-- Action Buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="8dp">
         <Button
             android:id="@+id/importContactsBtn"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="36dp"
             android:layout_weight="1"
             android:text="KONTAKTE"
-            android:textSize="10sp"
+            android:textSize="9sp"
             android:backgroundTint="#EDE7F6"
             android:textColor="#5C6BC0"
             android:layout_marginEnd="6dp"
-            app:cornerRadius="8dp"
-            android:drawableStart="@android:drawable/ic_menu_myplaces"
-            app:iconTint="#5C6BC0" />
+            app:cornerRadius="6dp" />
         <Button
             android:id="@+id/clearAllBtn"
             android:layout_width="0dp"
-            android:layout_height="40dp"
-            android:layout_weight="1.2"
-            android:text="ALLE LÖSCHEN"
-            android:textSize="10sp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="LÖSCHEN"
+            android:textSize="9sp"
             android:backgroundTint="#FBE9E7"
             android:textColor="#D84315"
-            app:cornerRadius="8dp"
-            android:drawableStart="@android:drawable/ic_menu_delete"
-            app:iconTint="#D84315" />
+            app:cornerRadius="6dp" />
     </LinearLayout>
 
-    <!-- Role Selectors Row 1 -->
-    <LinearLayout
+    <!-- Settings Section -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="8dp">
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Impostoren:"
-            android:textColor="#5C6BC0"
-            android:textStyle="bold"
-            android:textSize="12sp" />
+        android:layout_height="wrap_content">
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge"
-            android:gravity="center_vertical">
-            <Button
-                android:id="@+id/decreaseImpostorBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="-"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-            <TextView
-                android:id="@+id/impostorCountDisplay"
-                android:layout_width="24dp"
-                android:layout_height="wrap_content"
-                android:text="1"
-                android:textSize="12sp"
-                android:textAlignment="center"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/increaseImpostorBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="+"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-        </LinearLayout>
-        <View android:layout_width="12dp" android:layout_height="0dp" />
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Scherzbold:"
-            android:textColor="#5C6BC0"
-            android:textStyle="bold"
-            android:textSize="12sp" />
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge"
-            android:gravity="center_vertical">
-            <Button
-                android:id="@+id/decreaseJesterBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="-"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-            <TextView
-                android:id="@+id/jesterCountDisplay"
-                android:layout_width="24dp"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textSize="12sp"
-                android:textAlignment="center"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/increaseJesterBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="+"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-        </LinearLayout>
-    </LinearLayout>
+            android:orientation="vertical">
 
-    <!-- Role Selectors Row 2 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="8dp">
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Detektive:"
-            android:textColor="#5C6BC0"
-            android:textStyle="bold"
-            android:textSize="12sp" />
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge"
-            android:gravity="center_vertical">
-            <Button
-                android:id="@+id/decreaseDetBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="-"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-            <TextView
-                android:id="@+id/detCountDisplay"
-                android:layout_width="24dp"
+            <!-- Impostors Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="0"
-                android:textSize="12sp"
-                android:textAlignment="center"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/increaseDetBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="+"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-        </LinearLayout>
-        <View android:layout_width="12dp" android:layout_height="0dp" />
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Doppelg. Max:"
-            android:textColor="#5C6BC0"
-            android:textStyle="bold"
-            android:textSize="12sp" />
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge"
-            android:gravity="center_vertical">
-            <Button
-                android:id="@+id/decreaseDoppelBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="-"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-            <TextView
-                android:id="@+id/doppelCountDisplay"
-                android:layout_width="24dp"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textSize="12sp"
-                android:textAlignment="center"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/increaseDoppelBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="+"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-        </LinearLayout>
-    </LinearLayout>
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="2dp">
+                <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Impostoren:" android:textColor="#5C6BC0" android:textStyle="bold" android:textSize="11sp" />
+                <LinearLayout android:layout_width="75dp" android:layout_height="wrap_content" android:background="@drawable/bg_badge" android:gravity="center_vertical">
+                    <Button android:id="@+id/decreaseImpostorBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="-" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                    <TextView android:id="@+id/impostorCountDisplay" android:layout_width="24dp" android:layout_height="wrap_content" android:text="1" android:textSize="11sp" android:textAlignment="center" android:textStyle="bold" />
+                    <Button android:id="@+id/increaseImpostorBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="+" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                </LinearLayout>
+            </LinearLayout>
 
-    <!-- Role Selectors Row 3 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="12dp">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Det-Items pro Detektiv:"
-            android:textColor="#5C6BC0"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginEnd="8dp" />
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge"
-            android:gravity="center_vertical">
-            <Button
-                android:id="@+id/decreaseDetItemsBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="-"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
-            <TextView
-                android:id="@+id/detItemsCountDisplay"
-                android:layout_width="24dp"
+            <!-- Column Headers -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="1"
-                android:textSize="12sp"
-                android:textAlignment="center"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/increaseDetItemsBtn"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:text="+"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:padding="0dp" />
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingBottom="2dp">
+                <View android:layout_width="155dp" android:layout_height="0dp" /> <!-- Space for Role Name + Badge -->
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Wahrscheinlichkeit"
+                    android:textSize="8sp"
+                    android:textColor="#999999"
+                    android:gravity="center" />
+                <View android:layout_width="35dp" android:layout_height="0dp" /> <!-- Match the Prob Text width -->
+                <TextView
+                    android:layout_width="50dp"
+                    android:layout_height="wrap_content"
+                    android:text="Random"
+                    android:textSize="8sp"
+                    android:textColor="#999999"
+                    android:gravity="center" />
+            </LinearLayout>
+
+            <!-- Jester Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="2dp">
+                <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Scherzbold:" android:textColor="#5C6BC0" android:textStyle="bold" android:textSize="11sp" />
+                <LinearLayout android:layout_width="75dp" android:layout_height="wrap_content" android:background="@drawable/bg_badge" android:gravity="center_vertical">
+                    <Button android:id="@+id/decreaseJesterBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="-" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                    <TextView android:id="@+id/jesterCountDisplay" android:layout_width="24dp" android:layout_height="wrap_content" android:text="0" android:textSize="11sp" android:textAlignment="center" android:textStyle="bold" />
+                    <Button android:id="@+id/increaseJesterBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="+" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/jesterProbSeekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="100" />
+                <TextView android:id="@+id/jesterProbText" android:layout_width="35dp" android:layout_height="wrap_content" android:text="100%" android:textSize="9sp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/jesterRandomSwitch" android:layout_width="50dp" android:layout_height="wrap_content" app:switchPadding="0dp" android:scaleX="0.7" android:scaleY="0.7" />
+            </LinearLayout>
+
+            <!-- Detective Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="2dp">
+                <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Detektiv:" android:textColor="#5C6BC0" android:textStyle="bold" android:textSize="11sp" />
+                <LinearLayout android:layout_width="75dp" android:layout_height="wrap_content" android:background="@drawable/bg_badge" android:gravity="center_vertical">
+                    <Button android:id="@+id/decreaseDetBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="-" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                    <TextView android:id="@+id/detCountDisplay" android:layout_width="24dp" android:layout_height="wrap_content" android:text="0" android:textSize="11sp" android:textAlignment="center" android:textStyle="bold" />
+                    <Button android:id="@+id/increaseDetBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="+" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/detProbSeekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="100" />
+                <TextView android:id="@+id/detProbText" android:layout_width="35dp" android:layout_height="wrap_content" android:text="100%" android:textSize="9sp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/detRandomSwitch" android:layout_width="50dp" android:layout_height="wrap_content" app:switchPadding="0dp" android:scaleX="0.7" android:scaleY="0.7" />
+            </LinearLayout>
+
+            <!-- Doppelganger Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="2dp">
+                <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Doppelg.:" android:textColor="#5C6BC0" android:textStyle="bold" android:textSize="11sp" />
+                <LinearLayout android:layout_width="75dp" android:layout_height="wrap_content" android:background="@drawable/bg_badge" android:gravity="center_vertical">
+                    <Button android:id="@+id/decreaseDoppelBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="-" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                    <TextView android:id="@+id/doppelCountDisplay" android:layout_width="24dp" android:layout_height="wrap_content" android:text="0" android:textSize="11sp" android:textAlignment="center" android:textStyle="bold" />
+                    <Button android:id="@+id/increaseDoppelBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="+" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/doppelProbSeekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="100" />
+                <TextView android:id="@+id/doppelProbText" android:layout_width="35dp" android:layout_height="wrap_content" android:text="100%" android:textSize="9sp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/doppelRandomSwitch" android:layout_width="50dp" android:layout_height="wrap_content" app:switchPadding="0dp" android:scaleX="0.7" android:scaleY="0.7" />
+            </LinearLayout>
+
+            <!-- Category Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="2dp">
+                <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Kategorie:" android:textColor="#5C6BC0" android:textStyle="bold" android:textSize="11sp" />
+                <Spinner android:id="@+id/categorySpinner" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Zufällig" android:textSize="8sp" android:textColor="#999999" android:layout_marginStart="4dp" />
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/categoryRandomSwitch" android:layout_width="50dp" android:layout_height="wrap_content" app:switchPadding="0dp" android:scaleX="0.7" android:scaleY="0.7" />
+            </LinearLayout>
+
+            <!-- Det Items Row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="2dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Det-Items pro Detektiv:" android:textColor="#5C6BC0" android:textStyle="bold" android:textSize="11sp" android:layout_marginEnd="8dp" />
+                <LinearLayout android:layout_width="75dp" android:layout_height="wrap_content" android:background="@drawable/bg_badge" android:gravity="center_vertical">
+                    <Button android:id="@+id/decreaseDetItemsBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="-" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                    <TextView android:id="@+id/detItemsCountDisplay" android:layout_width="24dp" android:layout_height="wrap_content" android:text="1" android:textSize="11sp" android:textAlignment="center" android:textStyle="bold" />
+                    <Button android:id="@+id/increaseDetItemsBtn" android:layout_width="24dp" android:layout_height="24dp" android:text="+" style="@style/Widget.MaterialComponents.Button.TextButton" android:padding="0dp" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:minWidth="0dp" android:gravity="center" />
+                </LinearLayout>
+            </LinearLayout>
+
         </LinearLayout>
-    </LinearLayout>
+    </ScrollView>
 
     <Button
         android:id="@+id/startGameBtn"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="48dp"
         android:text="SPIEL STARTEN"
         android:backgroundTint="#7E57C2"
-        app:cornerRadius="12dp"
+        app:cornerRadius="10dp"
         android:drawableStart="@android:drawable/ic_media_play"
         app:iconTint="#FFFFFF"
-        android:paddingHorizontal="24dp" />
+        android:paddingHorizontal="16dp"
+        android:layout_marginBottom="48dp" />
 
 </LinearLayout>

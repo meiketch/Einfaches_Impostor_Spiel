@@ -1,6 +1,7 @@
 package com.example.impostor.ui
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.impostor.data.GameWord
@@ -18,6 +19,8 @@ class WordAdapter(
         fun bind(gameWord: GameWord) {
             binding.wordText.text = gameWord.word
             binding.cluesText.text = gameWord.clues.joinToString(", ")
+            binding.categoryText.text = gameWord.category ?: "Keine Kategorie"
+            binding.categoryText.visibility = if (gameWord.category != null) View.VISIBLE else View.GONE
             binding.editWordBtn.setOnClickListener { onEdit(gameWord) }
             binding.deleteWordBtn.setOnClickListener {
                 onDelete(gameWord)

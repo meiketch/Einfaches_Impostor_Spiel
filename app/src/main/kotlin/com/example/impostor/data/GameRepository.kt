@@ -94,6 +94,16 @@ class GameRepository(context: Context) {
     }
     fun getLastDoppelgangerMaxCount(): Int = sharedPrefs.getInt("last_doppel_count", 0)
 
+    fun saveRoleProbability(role: String, prob: Int) {
+        sharedPrefs.edit().putInt("role_prob_$role", prob).apply()
+    }
+    fun getRoleProbability(role: String): Int = sharedPrefs.getInt("role_prob_$role", 100)
+
+    fun saveRoleRandom(role: String, isRandom: Boolean) {
+        sharedPrefs.edit().putBoolean("role_random_$role", isRandom).apply()
+    }
+    fun getRoleRandom(role: String): Boolean = sharedPrefs.getBoolean("role_random_$role", false)
+
     // Items and Rules
     fun getDetectiveItems(): List<DetectiveItem> {
         val json = sharedPrefs.getString("detective_items", null)
@@ -103,6 +113,52 @@ class GameRepository(context: Context) {
     fun saveDetectiveItems(items: List<DetectiveItem>) {
         sharedPrefs.edit().putString("detective_items", gson.toJson(items)).apply()
     }
+
+    // Categories
+    fun getCategories(): List<String> {
+        val json = sharedPrefs.getString("categories", null)
+        return if (json == null) {
+            listOf("Natur", "Gebäude", "Technik", "Tiere", "Weltraum", "Büro", "Medien", "Möbel", "Haushalt", "Finanzen", "Reisen", "Mode", "Kleidung", "Justiz", "Werkzeug", "Einrichtung", "Hygiene", "Reinigung", "Essen", "Getränke")
+        } else {
+            val type = object : TypeToken<List<String>>() {}.type
+            gson.fromJson(json, type)
+        }
+    }
+
+    fun saveCategories(categories: List<String>) {
+        val json = gson.toJson(categories)
+        sharedPrefs.edit().putString("categories", json).apply()
+    }
+
+    fun addCategory(category: String) {
+        val categories = getCategories().toMutableList()
+        if (!categories.contains(category)) {
+            categories.add(category)
+            saveCategories(categories)
+        }
+    }
+
+    fun deleteCategory(category: String) {
+        val categories = getCategories().filter { it != category }
+        saveCategories(categories)
+        // Optionally: remove category from words
+        val words = getWordList().map { 
+            if (it.category == category) it.copy(category = null) else it
+        }
+        saveWordList(words)
+    }
+
+    fun saveLastSelectedCategory(category: String) {
+        sharedPrefs.edit().putString("last_selected_category", category).apply()
+    }
+
+    fun getLastSelectedCategory(): String = sharedPrefs.getString("last_selected_category", "Zufällig") ?: "Zufällig"
+
+    fun saveCategoryRandom(isRandom: Boolean) {
+        sharedPrefs.edit().putBoolean("category_random", isRandom).apply()
+    }
+
+    fun getCategoryRandom(): Boolean = sharedPrefs.getBoolean("category_random", true)
 
     // Game History
     fun saveGameHistory(rounds: List<GameRound>) {

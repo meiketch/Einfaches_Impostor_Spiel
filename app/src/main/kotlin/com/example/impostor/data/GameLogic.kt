@@ -5,7 +5,18 @@ import kotlin.random.Random
 class GameLogic(private val repository: GameRepository? = null) {
     
     fun selectGameWord(): GameWord {
-        val words = repository?.getWordList() ?: WordList.words
+        var words = repository?.getWordList() ?: WordList.words
+        
+        val selectedCategory = repository?.getLastSelectedCategory() ?: "Zufällig"
+        val isRandom = repository?.getCategoryRandom() ?: true
+        
+        if (!isRandom && selectedCategory != "Zufällig") {
+            val filtered = words.filter { it.category == selectedCategory }
+            if (filtered.isNotEmpty()) {
+                words = filtered
+            }
+        }
+        
         val random = Random(System.nanoTime())
         return words[random.nextInt(words.size)]
     }
@@ -13,17 +24,38 @@ class GameLogic(private val repository: GameRepository? = null) {
     fun createGameRound(
         players: List<Player>,
         impostorCount: Int,
-        jesterCount: Int,
-        detectiveCount: Int,
+        jesterMaxCount: Int,
+        detectiveMaxCount: Int,
         itemsPerDetective: Int,
         doppelgangerMaxCount: Int
     ): GameRound {
         val random = Random(System.nanoTime())
         
-        // Doppelgänger Anzahl zufällig bestimmen (0 bis Max)
-        val actualDoppelCount = if (doppelgangerMaxCount > 0) random.nextInt(doppelgangerMaxCount + 1) else 0
+        // Probability check helper for individual slots
+        fun calculateActualCount(role: String, maxCount: Int): Int {
+            if (repository == null || maxCount <= 0) return maxCount
+            
+            val prob = if (repository.getRoleRandom(role)) {
+                random.nextInt(20, 81) // 20% to 80%
+            } else {
+                repository.getRoleProbability(role)
+            }
+            
+            var count = 0
+            for (i in 1..maxCount) {
+                if (random.nextInt(100) < prob) {
+                    count++
+                }
+            }
+            return count
+        }
+
+        // Determine actual counts based on individual probability checks
+        val actualJesterCount = calculateActualCount("jester", jesterMaxCount)
+        val actualDetectiveCount = calculateActualCount("detective", detectiveMaxCount)
+        val actualDoppelCount = calculateActualCount("doppelganger", doppelgangerMaxCount)
         
-        require(players.size >= (impostorCount + jesterCount + detectiveCount + actualDoppelCount + 1)) { 
+        require(players.size >= (impostorCount + actualJesterCount + actualDetectiveCount + actualDoppelCount + 1)) { 
             "Nicht genügend Spieler für diese Rollenverteilung" 
         }
         
@@ -31,9 +63,9 @@ class GameLogic(private val repository: GameRepository? = null) {
         val shuffledPlayers = players.shuffled(random)
         
         val impostors = shuffledPlayers.take(impostorCount).map { it.id }
-        val jesters = shuffledPlayers.drop(impostorCount).take(jesterCount).map { it.id }
-        val detectives = shuffledPlayers.drop(impostorCount + jesterCount).take(detectiveCount).map { it.id }
-        val doppelgangers = shuffledPlayers.drop(impostorCount + jesterCount + detectiveCount).take(actualDoppelCount).map { it.id }
+        val jesters = shuffledPlayers.drop(impostorCount).take(actualJesterCount).map { it.id }
+        val detectives = shuffledPlayers.drop(impostorCount + actualJesterCount).take(actualDetectiveCount).map { it.id }
+        val doppelgangers = shuffledPlayers.drop(impostorCount + actualJesterCount + actualDetectiveCount).take(actualDoppelCount).map { it.id }
         
         val allDetectiveItems = repository?.getDetectiveItems() ?: DefaultData.items
         val availableItems = allDetectiveItems.filter { it.minPlayers <= players.size }

@@ -6,8 +6,10 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.Spinner
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.example.impostor.data.GameRepository
@@ -54,6 +56,13 @@ class WordListFragment : Fragment() {
             showAddEditWordDialog()
         }
 
+        binding.manageCategoriesBtn.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(com.example.impostor.R.id.fragment_container, CategoryManagementFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+
         binding.searchWordsInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -79,8 +88,17 @@ class WordListFragment : Fragment() {
             setText(existingWord?.clues?.joinToString(", ") ?: "")
         }
 
+        val categories = mutableListOf("Keine Kategorie")
+        categories.addAll(gameRepository.getCategories())
+        val categorySpinner = Spinner(requireContext()).apply {
+            adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, categories)
+            val index = if (existingWord?.category != null) categories.indexOf(existingWord.category) else 0
+            if (index != -1) setSelection(index)
+        }
+
         layout.addView(wordInput)
         layout.addView(cluesInput)
+        layout.addView(categorySpinner)
 
         AlertDialog.Builder(requireContext())
             .setTitle(if (existingWord == null) "Neues Wort hinzufügen" else "Wort bearbeiten")
@@ -90,13 +108,13 @@ class WordListFragment : Fragment() {
                 val clues = cluesInput.text.toString().split(",")
                     .map { it.trim() }
                     .filter { it.isNotEmpty() }
+                val selectedCategory = if (categorySpinner.selectedItemPosition == 0) null else categorySpinner.selectedItem.toString()
                 
                 if (word.isNotEmpty() && clues.isNotEmpty()) {
                     if (existingWord != null) {
-                        // Lösche das alte und füge das neue (bearbeitete) hinzu
                         gameRepository.deleteWord(existingWord.word)
                     }
-                    gameRepository.addWord(GameWord(word, clues))
+                    gameRepository.addWord(GameWord(word, clues, selectedCategory))
                     loadWords()
                 }
             }

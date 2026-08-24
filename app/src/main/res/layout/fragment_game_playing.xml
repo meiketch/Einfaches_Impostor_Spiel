@@ -1,124 +1,182 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:gravity="center">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="SPIEL LÄUFT"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:textColor="@android:color/holo_green_dark"
-        android:layout_marginBottom="24dp" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Alle Spieler haben ihre SMS erhalten!"
-        android:textSize="18sp"
-        android:textAlignment="center"
-        android:layout_marginBottom="32dp" />
-
+    <!-- Hauptansicht -->
     <LinearLayout
+        android:id="@+id/mainGameLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="16dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Spieler:"
-            android:textSize="16sp"
-            android:layout_marginEnd="8dp" />
-
-        <TextView
-            android:id="@+id/playerCountText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="32dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Impostoren:"
-            android:textSize="16sp"
-            android:layout_marginEnd="8dp" />
-
-        <TextView
-            android:id="@+id/impostorCountText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="@android:color/holo_red_dark" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        android:layout_marginBottom="16dp"
-        android:background="#F5F5F5"
-        android:padding="8dp">
+        android:padding="16dp"
+        android:gravity="center"
+        android:visibility="visible">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Detektiv Nachricht:"
-            android:textStyle="bold"
-            android:textSize="12sp" />
-
-        <EditText
-            android:id="@+id/detectiveMessageInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="z.B. Extra-Wort: Banane"
-            android:textSize="14sp" />
+            android:text="SPIEL LÄUFT"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textAlignment="center"
+            android:textColor="@android:color/holo_green_dark"
+            android:layout_marginBottom="24dp" />
 
-        <Button
-            android:id="@+id/sendDetMsgBtn"
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="An alle senden"
-            style="@style/Widget.MaterialComponents.Button.TextButton" />
+            android:text="Alle Spieler haben ihre SMS erhalten!"
+            android:textSize="18sp"
+            android:textAlignment="center"
+            android:layout_marginBottom="32dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Spieler:"
+                android:textSize="16sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/playerCountText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Impostoren:"
+                android:textSize="16sp"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/impostorCountText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/holo_red_dark" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
+            android:background="#F5F5F5"
+            android:padding="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detektiv Nachricht:"
+                android:textStyle="bold"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/detectiveMessageInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="z.B. Extra-Wort: Banane"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/sendDetMsgBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="An alle senden"
+                style="@style/Widget.MaterialComponents.Button.TextButton" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/endGameBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Spiel beenden"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/newRoundBtn"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Neue Runde" />
+
+        </LinearLayout>
     </LinearLayout>
 
+    <!-- Übergabe-Ansicht (Host zurückgeben) -->
     <LinearLayout
+        android:id="@+id/handoverLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp"
+        android:background="@color/white"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:src="@android:drawable/ic_menu_send"
+            android:layout_marginBottom="24dp"
+            app:tint="@color/primary_purple"
+            android:contentDescription="Senden" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bitte gib das Handy jetzt an den Host zurück."
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textAlignment="center"
+            android:textColor="@color/text_dark"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Die Nachricht wird erst gesendet, wenn der Host bestätigt."
+            android:textSize="16sp"
+            android:textAlignment="center"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="48dp" />
 
         <Button
-            android:id="@+id/endGameBtn"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="Spiel beenden"
-            android:layout_marginEnd="8dp" />
-
-        <Button
-            android:id="@+id/newRoundBtn"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="Neue Runde" />
+            android:id="@+id/confirmHandoverBtn"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="Handy erhalten"
+            android:textSize="18sp"
+            android:backgroundTint="@color/player_green"
+            app:cornerRadius="12dp" />
 
     </LinearLayout>
 
-</LinearLayout>
+</FrameLayout>

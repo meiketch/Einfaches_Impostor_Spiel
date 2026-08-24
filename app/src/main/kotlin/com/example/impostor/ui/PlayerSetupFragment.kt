@@ -7,6 +7,9 @@ import android.provider.ContactsContract
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.SeekBar
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
@@ -42,6 +45,8 @@ class PlayerSetupFragment : Fragment() {
         gameRepository = GameRepository(requireContext())
         setupAdapter()
         setupImpostorSelector()
+        setupRoleProbabilities()
+        setupCategorySelector()
         setupButtons()
         loadPlayers()
     }
@@ -74,7 +79,60 @@ class PlayerSetupFragment : Fragment() {
             gameRepository.saveLastDetItemsCount(it) 
         }
         setupCounter(binding.decreaseDoppelBtn, binding.increaseDoppelBtn, binding.doppelCountDisplay, min = 0) { 
-            gameRepository.saveLastDoppelgangerMaxCount(it)
+            gameRepository.saveLastDoppelgangerMaxCount(it) 
+        }
+    }
+
+    private fun setupRoleProbabilities() {
+        setupProbabilityUI("jester", binding.jesterProbSeekBar, binding.jesterProbText, binding.jesterRandomSwitch)
+        setupProbabilityUI("detective", binding.detProbSeekBar, binding.detProbText, binding.detRandomSwitch)
+        setupProbabilityUI("doppelganger", binding.doppelProbSeekBar, binding.doppelProbText, binding.doppelRandomSwitch)
+    }
+
+    private fun setupCategorySelector() {
+        val categories = mutableListOf("Zufällig")
+        categories.addAll(gameRepository.getCategories())
+        
+        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, categories)
+        binding.categorySpinner.adapter = adapter
+        
+        val lastCategory = gameRepository.getLastSelectedCategory()
+        val index = categories.indexOf(lastCategory)
+        if (index != -1) binding.categorySpinner.setSelection(index)
+        
+        val isRandom = gameRepository.getCategoryRandom()
+        binding.categoryRandomSwitch.isChecked = isRandom
+        binding.categorySpinner.isEnabled = !isRandom
+        
+        binding.categoryRandomSwitch.setOnCheckedChangeListener { _, isChecked ->
+            binding.categorySpinner.isEnabled = !isChecked
+            gameRepository.saveCategoryRandom(isChecked)
+        }
+    }
+
+    private fun setupProbabilityUI(role: String, seekBar: SeekBar, text: TextView, randomSwitch: com.google.android.material.switchmaterial.SwitchMaterial) {
+        val prob = gameRepository.getRoleProbability(role)
+        val isRandom = gameRepository.getRoleRandom(role)
+        
+        seekBar.progress = prob
+        text.text = "$prob%"
+        randomSwitch.isChecked = isRandom
+        seekBar.isEnabled = !isRandom
+        
+        seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (fromUser) {
+                    text.text = "$progress%"
+                    gameRepository.saveRoleProbability(role, progress)
+                }
+            }
+            override fun onStartTrackingTouch(sb: SeekBar?) {}
+            override fun onStopTrackingTouch(sb: SeekBar?) {}
+        })
+        
+        randomSwitch.setOnCheckedChangeListener { _, isChecked ->
+            seekBar.isEnabled = !isChecked
+            gameRepository.saveRoleRandom(role, isChecked)
         }
     }
 
@@ -164,6 +222,10 @@ class PlayerSetupFragment : Fragment() {
         val det = binding.detCountDisplay.text.toString().toInt()
         val items = binding.detItemsCountDisplay.text.toString().toInt()
         val doppel = binding.doppelCountDisplay.text.toString().toInt()
+        
+        val selectedCategory = if (binding.categoryRandomSwitch.isChecked) "Zufällig" else binding.categorySpinner.selectedItem.toString()
+        gameRepository.saveLastSelectedCategory(selectedCategory)
+        
         (activity as? MainActivity)?.showGameStarting(imp, jester, det, items, doppel)
     }
 

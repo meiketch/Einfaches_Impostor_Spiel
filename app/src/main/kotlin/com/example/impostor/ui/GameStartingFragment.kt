@@ -79,9 +79,9 @@ class GameStartingFragment : Fragment() {
             
             binding.statusText.text = "Sende Nachrichten..."
             
-            val sharedClues = gameRound.clues.shuffled().take(gameRound.impostors.size)
+            val actualJesterCount = gameRound.jesters.size
             val detectiveNames = players.filter { gameRound.detectives.contains(it.id) }.map { it.name }
-            
+
             // Send SMS to all players
             for (player in players) {
                 binding.statusText.text = "Sende an ${player.name}..."
@@ -94,19 +94,19 @@ class GameStartingFragment : Fragment() {
                         }.map { it.name }
                         
                         var info = ""
-                        if (jesterCount > 0) info += "\nEin Scherzbold ist im Spiel! 🤡"
+                        if (actualJesterCount > 0) info += "\nEin Scherzbold ist im Spiel! 🤡"
                         if (detectiveNames.isNotEmpty()) info += "\nDetektive: ${detectiveNames.joinToString(", ")} 🕵️"
                         
                         if (otherImpostors.isNotEmpty()) {
                             val message = """
                                 Impostor - ${player.name}
                                 Deine Komplizen: ${otherImpostors.joinToString(", ")}
-                                Eure Hilfswörter: ${sharedClues.joinToString(", ")}$info
+                                Eure Hilfswörter: ${gameRound.clues.joinToString(", ")}$info
                                 🕵️‍♂️ 🕵️‍♀️
                             """.trimIndent()
                             smsService.sendGlobalInfoMessage(player.phoneNumber, message)
                         } else {
-                            val clue = sharedClues.firstOrNull() ?: "???"
+                            val clue = gameRound.clues.firstOrNull() ?: "???"
                             val message = "Impostor - ${player.name}\nDein Hilfswort: $clue$info\nFinde das Wort heraus! 🕵️"
                             smsService.sendGlobalInfoMessage(player.phoneNumber, message)
                         }
@@ -126,13 +126,14 @@ class GameStartingFragment : Fragment() {
                     gameRound.detectives.contains(player.id) -> {
                         val items = gameRound.detectiveItemsMap[player.id] ?: emptyList()
                         var info = ""
-                        if (jesterCount > 0) info += "\nEin Scherzbold ist im Spiel! 🤡"
+                        if (actualJesterCount > 0) info += "\nEin Scherzbold ist im Spiel! 🤡"
                         val otherDets = detectiveNames.filter { it != player.name }
                         if (otherDets.isNotEmpty()) info += "\nAndere Detektive: ${otherDets.joinToString(", ")} 🕵️"
 
                         val message = """
                             🕵️ Detektiv - ${player.name}
-                            Du spielst für die Spieler!$info
+                            Das Wort ist: ${gameRound.word} ✓
+                            Du spielst für die Bürger!$info
                             Deine verfügbaren Items:
                             ${items.joinToString("\n- ", prefix = "- ")}
                             Wähle eines aus und setze es klug ein! 🔍
@@ -141,6 +142,7 @@ class GameStartingFragment : Fragment() {
                     }
                     gameRound.doppelgangers.contains(player.id) -> {
                         var info = ""
+                        if (actualJesterCount > 0) info += "\nEin Scherzbold ist im Spiel! 🤡"
                         if (detectiveNames.isNotEmpty()) info += "\nDetektive: ${detectiveNames.joinToString(", ")} 🕵️"
                         
                         val message = """
@@ -154,7 +156,7 @@ class GameStartingFragment : Fragment() {
                     else -> {
                         // Spieler - bekommt Infos über Scherzbolde und Detektive
                         var info = ""
-                        if (jesterCount > 0) info += "\nEin Scherzbold ist im Spiel! 🤡"
+                        if (actualJesterCount > 0) info += "\nEin Scherzbold ist im Spiel! 🤡"
                         if (detectiveNames.isNotEmpty()) info += "\nDetektive: ${detectiveNames.joinToString(", ")} 🕵️"
                         
                         val message = "Spieler - ${player.name}\nDas Wort ist: ${gameRound.word} ✓$info\nFinde den Impostor! 🔍"
